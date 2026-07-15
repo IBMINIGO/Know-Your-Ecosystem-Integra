@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Know Your Ecosystem — Encuesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  /* ---------- Carbon Design System tokens (v11, tema White) ---------- */
+  :root{
+    --cds-bg:#ffffff;
+    --cds-layer:#f4f4f4;
+    --cds-layer-2:#e8e8e8;
+    --cds-gray-100:#161616;
+    --cds-gray-90:#262626;
+    --cds-gray-70:#525252;
+    --cds-gray-50:#8d8d8d;
+    --cds-gray-20:#e0e0e0;
+    --cds-gray-10:#f4f4f4;
+    --cds-blue-60:#0f62fe;
+    --cds-blue-70:#0043ce;
+    --cds-blue-10:#edf5ff;
+    --cds-red-60:#da1e28;
+    --cds-green-60:#198038;
+    --cds-white:#ffffff;
+    --cds-focus:#0f62fe;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--cds-bg);
+    color:var(--cds-gray-100);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Top bar (UI Shell) ---------- */
+  .shell-header{
+    height:48px;
+    background:var(--cds-gray-100);
+    display:flex;
+    align-items:center;
+    padding:0 16px;
+    color:var(--cds-white);
+  }
+  .shell-header .wordmark{
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.02em;
+  }
+  .shell-header .wordmark b{ font-weight:700; }
+  .shell-header .divider{
+    width:1px; height:22px; background:rgba(255,255,255,0.24);
+    margin:0 12px;
+  }
+  .shell-header .product{
+    font-size:14px;
+    color:rgba(255,255,255,0.7);
+    font-weight:400;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--cds-gray-100);
+    color:var(--cds-white);
+    padding:56px 24px 40px;
+    position:relative;
+    border-bottom:4px solid var(--cds-blue-60);
+  }
+  .hero-inner{ max-width:672px; margin:0 auto; }
+  .hero .eyebrow{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--cds-blue-60);
+    margin-bottom:12px;
+  }
+  .hero h1{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:300;
+    font-size:42px;
+    line-height:1.14;
+    margin:0 0 12px;
+    letter-spacing:-0.01em;
+  }
+  .hero p{
+    margin:0;
+    font-size:16px;
+    line-height:1.5;
+    color:var(--cds-gray-20);
+    max-width:52ch;
+    font-weight:400;
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap{ max-width:672px; margin:0 auto; padding:0 24px 80px; }
+  .panel{ padding-top:40px; }
+
+  .q{ padding:24px 0; border-bottom:1px solid var(--cds-gray-20); }
+  .q:first-child{ padding-top:0; }
+  .q-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--cds-blue-60);
+    font-weight:500;
+    letter-spacing:0.04em;
+  }
+  .q-label{
+    font-size:16px;
+    font-weight:600;
+    color:var(--cds-gray-100);
+    margin:6px 0 4px;
+    line-height:1.4;
+  }
+  .q-hint{
+    font-size:13px;
+    color:var(--cds-gray-70);
+    margin:0 0 16px;
+    line-height:1.4;
+  }
+  .q-label + .q-hint{ margin-top:0; }
+
+  /* Carbon text input / select / textarea */
+  label.cds-label{
+    display:block;
+    font-size:12px;
+    font-weight:400;
+    color:var(--cds-gray-70);
+    margin-bottom:8px;
+  }
+  select, textarea{
+    width:100%;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14px;
+    padding:11px 16px;
+    border:none;
+    border-bottom:1px solid var(--cds-gray-50);
+    background:var(--cds-layer);
+    color:var(--cds-gray-100);
+    border-radius:0;
+    appearance:none;
+  }
+  textarea{ min-height:88px; resize:vertical; padding-top:12px; }
+  select{
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23161616' d='M8 11L3 6l.7-.7L8 9.6l4.3-4.3.7.7z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 12px center;
+  }
+  select:focus, textarea:focus{
+    outline:2px solid var(--cds-focus);
+    outline-offset:-2px;
+  }
+
+  /* Carbon scale / choice controls (styled as button-set / tiles) */
+  .scale{ display:flex; gap:1px; background:var(--cds-gray-20); }
+  .scale button{
+    flex:1;
+    padding:14px 0;
+    border:none;
+    background:var(--cds-layer);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:16px;
+    font-weight:500;
+    color:var(--cds-gray-70);
+    cursor:pointer;
+    border-radius:0;
+  }
+  .scale button:hover{ background:var(--cds-layer-2); }
+  .scale button.selected{
+    background:var(--cds-blue-60);
+    color:var(--cds-white);
+  }
+  .scale-labels{
+    display:flex; justify-content:space-between;
+    font-size:11px; color:var(--cds-gray-50);
+    margin-top:8px;
+  }
+
+  .choice-row{ display:flex; gap:1px; background:var(--cds-gray-20); }
+  .choice-row button{
+    flex:1;
+    padding:13px 0;
+    border:none;
+    background:var(--cds-layer);
+    font-size:14px;
+    font-weight:500;
+    color:var(--cds-gray-70);
+    cursor:pointer;
+    border-radius:0;
+  }
+  .choice-row button:hover{ background:var(--cds-layer-2); }
+  .choice-row button.selected{
+    background:var(--cds-blue-60);
+    color:var(--cds-white);
+  }
+
+  /* Carbon primary button */
+  .cds-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    width:100%;
+    margin-top:32px;
+    padding:0 16px;
+    height:48px;
+    border:none;
+    border-radius:0;
+    background:var(--cds-blue-60);
+    color:var(--cds-white);
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+    font-family:'IBM Plex Sans', sans-serif;
+    transition:background .1s ease;
+  }
+  .cds-btn:hover{ background:var(--cds-blue-70); }
+  .cds-btn:disabled{ background:var(--cds-gray-20); color:var(--cds-gray-50); cursor:not-allowed; }
+  .cds-btn .arrow{ font-family:'IBM Plex Mono', monospace; font-size:16px; }
+
+  .error-msg{
+    display:none;
+    margin-top:12px;
+    padding:12px 16px;
+    background:#fff1f1;
+    border-left:3px solid var(--cds-red-60);
+    color:var(--cds-red-60);
+    font-size:13px;
+  }
+
+  footer.nav{ display:flex; justify-content:center; margin-top:24px; }
+  .link-btn{
+    background:none; border:none;
+    color:var(--cds-blue-60);
+    font-size:13px; font-weight:500;
+    cursor:pointer;
+    font-family:'IBM Plex Sans', sans-serif;
+    padding:8px 0;
+  }
+  .link-btn:hover{ text-decoration:underline; }
+
+  /* ---------- Thanks ---------- */
+  .thanks{ text-align:center; padding:64px 24px; }
+  .thanks .tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--cds-green-60);
+    background:#defbe6;
+    padding:4px 10px;
+    margin-bottom:16px;
+  }
+  .thanks h2{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:300;
+    font-size:28px;
+    margin:0 0 8px;
+  }
+  .thanks p{ color:var(--cds-gray-70); font-size:14px; }
+
+  /* ---------- QR screen ---------- */
+  .qr-screen{ padding:48px 0 10px; }
+  .qr-screen h2{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:300;
+    font-size:24px;
+    margin:0 0 4px;
+  }
+  .qr-screen p{ color:var(--cds-gray-70); font-size:13.5px; margin-bottom:20px; }
+  .qr-row{ display:flex; gap:1px; background:var(--cds-gray-20); margin-bottom:16px; }
+  .qr-row input{
+    flex:1; border:none; background:var(--cds-layer);
+    padding:11px 16px; font-family:'IBM Plex Mono', monospace; font-size:13px;
+  }
+  .qr-row input:focus{ outline:2px solid var(--cds-focus); outline-offset:-2px; }
+  .qr-row button{
+    padding:0 20px; border:none; background:var(--cds-blue-60); color:#fff;
+    font-weight:500; font-size:14px; cursor:pointer;
+  }
+  .qr-row button:hover{ background:var(--cds-blue-70); }
+  #qrcode{
+    display:inline-block; padding:20px; background:#fff; border:1px solid var(--cds-gray-20);
+  }
+  #qrHint{ font-size:12px; color:var(--cds-gray-50); margin-top:12px; }
+
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+
+<div class="shell-header">
+  <div class="wordmark"><b>IBM</b> Ecosystem</div>
+  <div class="divider"></div>
+  <div class="product">Know Your Ecosystem — Encuesta de evento</div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Evento piloto — Partners de IT</div>
+    <h1>Cuéntanos qué tal fue la sesión</h1>
+    <p>Tu feedback nos ayuda a sacarle más partido a cada visita de partner y a diseñar mejores dinámicas conjuntas de account mapping.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== FORM SCREEN ===== -->
+  <form id="surveyForm" class="panel">
+    <!-- Sustituye YOUR_FORM_ID por tu endpoint real de Formspree -->
+    <input type="hidden" name="_subject" value="Nueva respuesta — Know Your Ecosystem">
+
+    <div class="q">
+      <div class="q-num">P.01</div>
+      <div class="q-label">IBMer o Business Partner</div>
+      <select name="area">
+        <option value="">Prefiero no decirlo</option>
+        <option>IBMer</option>
+        <option>Integra</option>
+      </select>
+    </div>
+
+    <div class="q">
+      <div class="q-num">P.02</div>
+      <div class="q-label">Valoración general de la sesión</div>
+      <input type="hidden" name="valoracion_general" id="valoracionGeneral">
+      <div class="scale" data-field="valoracionGeneral">
+        <button type="button" data-val="1">1</button>
+        <button type="button" data-val="2">2</button>
+        <button type="button" data-val="3">3</button>
+        <button type="button" data-val="4">4</button>
+        <button type="button" data-val="5">5</button>
+      </div>
+      <div class="scale-labels"><span>Muy floja</span><span>Excelente</span></div>
+    </div>
+
+    <div class="q">
+      <div class="q-num">P.03</div>
+      <div class="q-label">Claridad de la presentación de soluciones del partner</div>
+      <input type="hidden" name="claridad" id="claridad">
+      <div class="scale" data-field="claridad">
+        <button type="button" data-val="1">1</button>
+        <button type="button" data-val="2">2</button>
+        <button type="button" data-val="3">3</button>
+        <button type="button" data-val="4">4</button>
+        <button type="button" data-val="5">5</button>
+      </div>
+      <div class="scale-labels"><span>Confusa</span><span>Muy clara</span></div>
+    </div>
+
+    <div class="q">
+      <div class="q-num">P.04</div>
+      <div class="q-label">Utilidad para tu día a día comercial</div>
+      <input type="hidden" name="utilidad" id="utilidad">
+      <div class="scale" data-field="utilidad">
+        <button type="button" data-val="1">1</button>
+        <button type="button" data-val="2">2</button>
+        <button type="button" data-val="3">3</button>
+        <button type="button" data-val="4">4</button>
+        <button type="button" data-val="5">5</button>
+      </div>
+      <div class="scale-labels"><span>Nada útil</span><span>Muy útil</span></div>
+    </div>
+
+    <div class="q">
+      <div class="q-num">P.05</div>
+      <div class="q-label">¿Qué mejorarías para aprovechar al máximo el día con el partner?</div>
+      <div class="q-hint">Formato, tiempos, contenidos, logística...</div>
+      <textarea name="mejoras" placeholder="Escribe aquí tu respuesta..."></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-num">P.06</div>
+      <div class="q-label">¿Qué dinámicas conjuntas propondrías para hacer match de cuentas con el partner?</div>
+      <div class="q-hint">Ej: account mapping, speed-networking por vertical, workshops conjuntos...</div>
+      <textarea name="dinamicas" placeholder="Escribe aquí tu respuesta..."></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-num">P.07</div>
+      <div class="q-label">¿Repetirías este formato con otros partners de IT?</div>
+      <input type="hidden" name="repetiria" id="repetiria">
+      <div class="choice-row" data-field="repetiria">
+        <button type="button" data-val="Sí">Sí</button>
+        <button type="button" data-val="No">No</button>
+        <button type="button" data-val="Depende">Depende</button>
+      </div>
+    </div>
+
+    <div class="q" style="border-bottom:none;">
+      <div class="q-num">P.08</div>
+      <div class="q-label">Comentarios adicionales</div>
+      <div class="q-hint">Opcional</div>
+      <textarea name="comentarios" placeholder="Cualquier otra cosa que quieras contarnos..."></textarea>
+    </div>
+
+    <button type="submit" class="cds-btn" id="submitBtn"><span>Enviar respuesta</span><span class="arrow">→</span></button>
+    <div class="error-msg" id="errorMsg">Por favor completa la valoración general y si repetirías el formato antes de enviar.</div>
+
+    <footer class="nav">
+      <button type="button" class="link-btn" id="showQrBtn">Ver / generar código QR de esta encuesta</button>
+    </footer>
+  </form>
+
+  <!-- ===== THANKS SCREEN ===== -->
+  <div id="thanksScreen" class="thanks hidden">
+    <div class="tag">Enviado</div>
+    <h2>Gracias por tu feedback</h2>
+    <p>Tu respuesta ha quedado registrada correctamente.</p>
+    <footer class="nav">
+      <button class="link-btn" id="backFromThanks">Enviar otra respuesta</button>
+    </footer>
+  </div>
+
+  <!-- ===== QR SCREEN ===== -->
+  <div id="qrScreen" class="qr-screen hidden">
+    <h2>Escanea para responder</h2>
+    <p>Pega el enlace público donde has desplegado esta encuesta (GitHub Pages) y genera el QR sobre esa URL.</p>
+    <div class="qr-row">
+      <input id="qrUrlInput" type="text" placeholder="https://tuusuario.github.io/know-your-ecosystem/">
+      <button id="genQrBtn">Generar</button>
+    </div>
+    <div id="qrcode"></div>
+    <p id="qrHint"></p>
+    <footer class="nav">
+      <button class="link-btn" id="backFromQr">Volver a la encuesta</button>
+    </footer>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  // ⚠️ Sustituye esta URL por tu endpoint real de Formspree (https://formspree.io/f/XXXXXXX)
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeeyowdn";
+
+  const form = document.getElementById('surveyForm');
+  const thanksScreen = document.getElementById('thanksScreen');
+  const qrScreen = document.getElementById('qrScreen');
+  const state = { valoracionGeneral:null, claridad:null, utilidad:null, repetiria:null };
+
+  function wireGroup(selector, field){
+    document.querySelectorAll(selector + ' button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll(selector + ' button').forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state[field] = btn.dataset.val;
+        document.getElementById(field).value = btn.dataset.val;
+      });
+    });
+  }
+  wireGroup('[data-field="valoracionGeneral"]', 'valoracionGeneral');
+  wireGroup('[data-field="claridad"]', 'claridad');
+  wireGroup('[data-field="utilidad"]', 'utilidad');
+  wireGroup('[data-field="repetiria"]', 'repetiria');
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const errorMsg = document.getElementById('errorMsg');
+    if(!state.valoracionGeneral || !state.repetiria){
+      errorMsg.style.display = 'block';
+      return;
+    }
+    errorMsg.style.display = 'none';
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.querySelector('span').textContent = 'Enviando...';
+
+    if(FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')){
+      errorMsg.textContent = 'Falta configurar el endpoint de Formspree en el código (FORMSPREE_ENDPOINT).';
+      errorMsg.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.querySelector('span').textContent = 'Enviar respuesta';
+      return;
+    }
+
+    try{
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method:'POST',
+        body: new FormData(form),
+        headers:{ 'Accept':'application/json' }
+      });
+      if(res.ok){
+        form.classList.add('hidden');
+        thanksScreen.classList.remove('hidden');
+      }else{
+        throw new Error('Formspree error');
+      }
+    }catch(err){
+      errorMsg.textContent = 'Hubo un problema enviando tu respuesta. Inténtalo de nuevo.';
+      errorMsg.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.querySelector('span').textContent = 'Enviar respuesta';
+    }
+  });
+
+  document.getElementById('backFromThanks').addEventListener('click', ()=>{
+    form.reset();
+    document.querySelectorAll('.scale button, .choice-row button').forEach(b=>b.classList.remove('selected'));
+    Object.keys(state).forEach(k=>state[k]=null);
+    document.getElementById('submitBtn').disabled = false;
+    document.getElementById('submitBtn').querySelector('span').textContent = 'Enviar respuesta';
+    thanksScreen.classList.add('hidden');
+    form.classList.remove('hidden');
+  });
+
+  function isLikelyValidUrl(str){
+    try{ const u = new URL(str); return u.protocol === 'http:' || u.protocol === 'https:'; }
+    catch(e){ return false; }
+  }
+  function renderQr(url){
+    const el = document.getElementById('qrcode');
+    const hint = document.getElementById('qrHint');
+    el.innerHTML = '';
+    if(!url || !isLikelyValidUrl(url)){
+      hint.textContent = 'Introduce una URL completa (empezando por https://) y pulsa "Generar".';
+      return;
+    }
+    try{
+      new QRCode(el, { text:url, width:200, height:200, colorDark:'#161616', colorLight:'#ffffff' });
+      hint.textContent = 'Prueba a escanearlo con el móvil antes de imprimirlo o proyectarlo.';
+    }catch(e){
+      hint.textContent = 'No se pudo generar el QR. Comprueba la URL e inténtalo de nuevo.';
+    }
+  }
+  document.getElementById('showQrBtn').addEventListener('click', ()=>{
+    form.classList.add('hidden');
+    qrScreen.classList.remove('hidden');
+    const input = document.getElementById('qrUrlInput');
+    const current = window.location.href;
+    input.value = isLikelyValidUrl(current) && !current.startsWith('about:') ? current : '';
+    renderQr(input.value);
+  });
+  document.getElementById('genQrBtn').addEventListener('click', ()=>{
+    renderQr(document.getElementById('qrUrlInput').value.trim());
+  });
+  document.getElementById('backFromQr').addEventListener('click', ()=>{
+    qrScreen.classList.add('hidden');
+    form.classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>
